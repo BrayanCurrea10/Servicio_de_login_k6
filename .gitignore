@@ -1,0 +1,9 @@
+# Reportes temporales
+reports/*.json
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de editor
+.vscode/

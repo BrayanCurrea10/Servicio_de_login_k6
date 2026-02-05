@@ -1,0 +1,36 @@
+CONCLUSIONES Y HALLAZGOS – PRUEBA DE CARGA SERVICIO DE LOGIN
+==========================================================
+
+La prueba de carga del servicio de autenticación (login) fue ejecutada utilizando la herramienta k6 v1.5.0, 
+bajo un escenario de carga constante de 20 transacciones por segundo (TPS) durante un periodo de 2 minutos.
+
+------- HALLAZGOS -------
+
+1. Desempeño del servicio
+El servicio de login mantuvo un tiempo de respuesta estable y consistente durante toda la ejecución de la prueba. 
+El percentil 95 del tiempo derespuesta fue de aproximadamente 372 ms, valor significativamente inferior al umbral 
+máximo definido de 1.5 segundos.
+
+2. Estabilidad bajo carga
+No se evidenciaron errores técnicos durante la ejecución de la prueba.
+La métrica http_req_failed registró una tasa de error del 0%, lo que indica que el servicio respondió 
+correctamente a todas las solicitudes sin fallos de red, timeouts o errores del servidor.
+
+3. Cumplimiento de los SLA
+Los acuerdos de nivel de servicio (SLA) definidos para la prueba fueron cumplidos satisfactoriamente:
+- Tiempo de respuesta (p95) menor a 1.5 segundos.
+- Tasa de error técnico menor al 3%.
+
+4. Comportamiento funcional del servicio
+Durante la prueba se recibieron respuestas HTTP 401 correspondientes a credenciales inválidas. Estas respuestas 
+fueron consideradas válidas desde el punto de vista de performance, ya que forman parte del comportamiento
+normal de un servicio de autenticación y no representan fallos técnicos.
+
+
+------- CONCLUSIONES -------
+
+De acuerdo con los resultados obtenidos, el servicio de login demuestra un buen desempeño y estabilidad bajo el 
+escenario de carga evaluado. 
+
+La aplicación es capaz de manejar 20 TPS manteniendo tiempos de respuesta óptimos y una tasa de error técnica nula.
+
